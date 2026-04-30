@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soccer Ball Pass — Accessible HUB75 Game</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#1a1a18;--paper:#f7f4ee;--grass:#2d6a3f;--accent:#e8a020;--pitch:#0e0e0c;--muted:#7a7870;--rule:#d4d0c6}
+body{font-family:'Lora',Georgia,serif;background:var(--paper);color:var(--ink);max-width:820px;margin:0 auto;padding:0;line-height:1.7}
+.masthead{background:var(--pitch);color:#f7f4ee;padding:2.5rem 2rem 2rem}
+.masthead-title{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:.6rem}
+.masthead h1{font-family:'Lora',serif;font-size:1.9rem;font-weight:600;line-height:1.2;color:#f7f4ee;margin-bottom:.6rem}
+.masthead-meta{font-family:'Space Mono',monospace;font-size:11px;color:#aaa}
+.hero{padding:2.5rem 2rem 2rem;background:#f0f4f0;border-bottom:1px solid var(--rule)}
+.hero-label{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--grass);margin-bottom:.6rem}
+.hero h2{font-size:1.7rem;font-weight:600;line-height:1.25;margin-bottom:.8rem}
+.hero-desc{font-size:1.05rem;color:#444;line-height:1.7}
+.hero-stats{display:flex;gap:2rem;margin-top:1.8rem;flex-wrap:wrap}
+.stat-num{font-family:'Space Mono',monospace;font-size:1.5rem;font-weight:700}
+.stat-lbl{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.content{padding:2rem}
+h3{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin:2rem 0 1.2rem}
+.parts-grid,.interaction-box{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin:1rem 0 2rem}
+.part-card,.ib{background:#fff;border:1px solid var(--rule);border-radius:8px;padding:1rem}
+.ib{text-align:center;padding:1.4rem 1rem}
+.ib-icon{font-size:2rem;margin-bottom:.5rem;line-height:1}
+.ib-title{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;margin-bottom:.4rem}
+.ib-body{font-size:.85rem;color:var(--muted);line-height:1.5}
+.part-name{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;margin-bottom:.3rem}
+.part-detail{font-size:.88rem;color:var(--muted);line-height:1.5}
+.step-list{list-style:none;counter-reset:steps;padding:0}
+.step{counter-increment:steps;position:relative;padding:1.5rem 1rem 1.5rem 3.5rem;border-left:2px solid var(--rule);margin-bottom:.1rem}
+.step:last-child{border-left:2px solid transparent}
+.step::before{content:counter(steps);position:absolute;left:-1.1rem;top:1.4rem;width:2.2rem;height:2.2rem;background:var(--paper);border:2px solid var(--grass);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:12px;font-weight:700;color:var(--grass)}
+.step-title{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.7rem}
+.step-body{font-size:.95rem;line-height:1.75;color:#333}
+.step-body p{margin-bottom:.7rem}
+code{font-family:'Space Mono',monospace;font-size:.85em;background:#eee;padding:1px 5px;border-radius:3px}
+pre.code-block{background:var(--pitch);color:#c8f0a0;font-family:'Space Mono',monospace;font-size:12px;line-height:1.7;padding:1.2rem 1.4rem;border-radius:6px;margin:1rem 0;overflow-x:auto}
+pre.code-block .comment{color:#6a8a60}
+pre.code-block .keyword{color:#f0c060}
+pre.code-block .string{color:#80d0a0}
+.callout{border-left:3px solid var(--grass);background:#f5faf5;padding:1rem 1.2rem;margin:1.2rem 0;border-radius:0 6px 6px 0}
+.callout-label{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--grass);margin-bottom:.4rem;font-weight:700}
+.callout p{font-size:.92rem;line-height:1.65}
+table.sprites{width:100%;font-size:.88rem;border-collapse:collapse;margin:1rem 0}
+table.sprites th{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-align:left;padding:.5rem;border-bottom:1px solid var(--rule)}
+table.sprites td{padding:.5rem;border-bottom:1px solid var(--rule)}
+table.sprites td:first-child{font-family:'Space Mono',monospace;font-size:11px}
+footer{padding:2rem;text-align:center;font-family:'Space Mono',monospace;font-size:11px;color:var(--muted);border-top:1px solid var(--rule)}
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="masthead-title">Art Lishchenko · Gallaugher BZAN 8175 · 2026</div>
+  <h1>Soccer Ball Pass — Accessible HUB75 Game</h1>
+  <div class="masthead-meta">Boston College · Adapted from Prof. John Gallaugher's ghost-catch project · BC Campus School</div>
+</div>
+
+<div class="hero">
+  <div class="hero-label">Project Overview</div>
+  <h2>A two-screen LED pass game for accessible single-switch input</h2>
+  <p class="hero-desc">Two MatrixPortal S3 boards driving 64×32 HUB75 panels pass a pixel-art soccer ball back and forth over MQTT. One click kicks the ball to the other screen; two clicks within the catch window intercepts and returns it. Miss the window and the ball idles patiently in your corner until you kick.</p>
+  <div class="hero-stats">
+    <div><div class="stat-num">2</div><div class="stat-lbl">MatrixPortal S3</div></div>
+    <div><div class="stat-num">64×32</div><div class="stat-lbl">LED panel each</div></div>
+    <div><div class="stat-num">6</div><div class="stat-lbl">Sprite sheets</div></div>
+    <div><div class="stat-num">MQTT</div><div class="stat-lbl">Cross-board sync</div></div>
+  </div>
+</div>
+
+<div class="content">
+
+<h3>How it works</h3>
+<div class="interaction-box">
+  <div class="ib">
+    <div class="ib-icon">👆</div>
+    <div class="ib-title">1 click = kick</div>
+    <div class="ib-body">Ball animates rolling off the edge of your screen toward the other player's display.</div>
+  </div>
+  <div class="ib">
+    <div class="ib-icon">✌️</div>
+    <div class="ib-title">2 clicks = catch</div>
+    <div class="ib-body">Within the catch window, two quick clicks intercepts the ball and shoots it back immediately.</div>
+  </div>
+  <div class="ib">
+    <div class="ib-icon">⏱️</div>
+    <div class="ib-title">Missed catch</div>
+    <div class="ib-body">Ball idles at the corner of your screen — bouncing in place — until you kick it again.</div>
+  </div>
+</div>
+
+<div class="callout">
+  <div class="callout-label">Accessibility design rationale</div>
+  <p>The 1-click / 2-click interaction was chosen so it can be operated with a single large button, a foot switch, or any HID device capable of producing one or two presses. The 64×32 LED panel is visible from several meters away, making the game playable by participants with limited mobility who cannot sit close to a screen. The indefinite corner-wait state was specifically requested to remove time pressure.</p>
+</div>
+
+<h3>Materials</h3>
+<div class="parts-grid">
+  <div class="part-card"><div class="part-name">Adafruit MatrixPortal S3</div><div class="part-detail">Two boards. <code>BOARD_ROLE</code> set to "left" or "right" in settings.toml.</div></div>
+  <div class="part-card"><div class="part-name">64×32 HUB75 panel (×2)</div><div class="part-detail">P3 or P4 pitch. The MatrixPortal S3 drives them natively.</div></div>
+  <div class="part-card"><div class="part-name">Large momentary button (×2)</div><div class="part-detail">Wired to the MatrixPortal's built-in button A pin. Or use a USB HID switch.</div></div>
+  <div class="part-card"><div class="part-name">Adafruit IO account</div><div class="part-detail">Free tier sufficient. One MQTT feed: <code>ball_position</code>.</div></div>
+  <div class="part-card"><div class="part-name">6 BMP sprite sheets</div><div class="part-detail">64×32 px frames, 4-color indexed palette. Generated via Python/Pillow.</div></div>
+  <div class="part-card"><div class="part-name">5V/4A power supply (×2)</div><div class="part-detail">One per panel. The MatrixPortal S3 passes power through to the HUB75 connector.</div></div>
+</div>
+
+<ol class="step-list">
+
+<li class="step">
+  <div class="step-title">Step 1 — Origin: Gallaugher ghost-catch</div>
+  <div class="step-body">
+    <p>Prof. John Gallaugher's open-source <em>accessible-catch-with-hub75-displays</em> project (GitHub) uses two MatrixPortal S3 boards to pass a ghost sprite between screens via MQTT. The ghost enters, idles, and waits for a button catch. This project is a drop-in reskin: all variable names, MQTT feed names, timing constants, and game logic are preserved for full backward compatibility — only the BMP sprite sheets and code comments are replaced. Anyone who completed Gallaugher's original tutorial can swap in the new BMPs and run this version with no further changes.</p>
+  </div>
+</li>
+
+<li class="step">
+  <div class="step-title">Step 2 — Sprite sheet design</div>
+  <div class="step-body">
+    <p>Six BMP files use a 4-color indexed palette: black background (transparent), white hexagon fill, dark pentagon patches, and outline ring. Frame dimensions are exactly 64×32 pixels per frame, tiled horizontally into a strip.</p>
+    <table class="sprites">
+      <tr><th>File</th><th>Frames</th><th>Animation</th></tr>
+      <tr><td>ball-idle.bmp</td><td>6</td><td>Slow bob + rotation</td></tr>
+      <tr><td>ball-idle-flipped.bmp</td><td>6</td><td>Mirror of idle (corner-wait state)</td></tr>
+      <tr><td>ball-kick.bmp</td><td>32</td><td>Rolling exit right + bounce physics</td></tr>
+      <tr><td>ball-kick-left.bmp</td><td>32</td><td>Rolling exit left</td></tr>
+      <tr><td>ball-enter-left.bmp</td><td>32</td><td>Entry from left, decaying bounce</td></tr>
+      <tr><td>ball-enter-right.bmp</td><td>32</td><td>Entry from right, decaying bounce</td></tr>
+    </table>
+    <div class="callout">
+      <div class="callout-label">Rendering bug (caught & fixed)</div>
+      <p>An initial Pillow script bug caused ball pixels to wrap across frame boundaries when the ball's center approached x=0 or x=64. Fix: strict per-frame pixel clipping — every draw call now checks <code>if px &lt; frame_x_offset or px &gt;= frame_x_offset + 64: continue</code> before writing.</p>
+    </div>
+  </div>
+</li>
+
+<li class="step">
+  <div class="step-title">Step 3 — Interaction state machine</div>
+  <div class="step-body">
+    <p>The board lives in one of four states. Transitions are driven by button clicks, MQTT messages from the partner board, and a catch-window timer.</p>
+    <pre class="code-block"><span class="comment"># States: IDLE | KICKING | ARRIVING | CORNER_WAIT</span>
+
+<span class="keyword">if</span> click_count == 1 <span class="keyword">and</span> state == <span class="string">"IDLE"</span>:
+    state = <span class="string">"KICKING"</span>
+    play_animation(<span class="string">"ball-kick"</span>)
+    mqtt.publish(ball_position_feed, other_board)
+
+<span class="keyword">elif</span> click_count == 2 <span class="keyword">and</span> state == <span class="string">"ARRIVING"</span>:
+    state = <span class="string">"KICKING"</span>  <span class="comment"># catch → instant return</span>
+    play_animation(<span class="string">"ball-kick"</span>)
+    mqtt.publish(ball_position_feed, sender_board)
+
+<span class="keyword">elif</span> catch_window_expired <span class="keyword">and</span> state == <span class="string">"ARRIVING"</span>:
+    state = <span class="string">"CORNER_WAIT"</span>
+    play_animation(<span class="string">"ball-idle-flipped"</span>)
+    <span class="comment"># wait indefinitely for next 1-click kick</span></pre>
+  </div>
+</li>
+
+<li class="step">
+  <div class="step-title">Step 4 — MQTT cross-board communication</div>
+  <div class="step-body">
+    <p>Both boards subscribe to the same Adafruit IO feed (<code>ball_position</code>). When the left board publishes the string <code>"right"</code>, the right board's MQTT callback fires and begins the entry animation. The feed carries only the destination string — sprite files are stored locally on each board's CIRCUITPY drive, so no large image data crosses the network.</p>
+  </div>
+</li>
+
+<li class="step">
+  <div class="step-title">Step 5 — Sprite generation (Python / Pillow)</div>
+  <div class="step-body">
+    <p>Run the generator script once on a desktop machine. It produces all six BMP files. Then copy them to both boards' CIRCUITPY drives.</p>
+    <pre class="code-block"><span class="comment"># Core drawing function — strict per-frame clipping</span>
+<span class="keyword">def</span> draw_ball(img, frame_idx, cx, cy, rotation, bounce_y):
+    draw = ImageDraw.Draw(img)
+    frame_x_offset = frame_idx * 64
+    <span class="keyword">for</span> dy <span class="keyword">in range</span>(-BALL_R, BALL_R + 1):
+        <span class="keyword">for</span> dx <span class="keyword">in range</span>(-BALL_R, BALL_R + 1):
+            px = frame_x_offset + cx + dx
+            py = cy + bounce_y + dy
+            <span class="keyword">if</span> px &lt; frame_x_offset <span class="keyword">or</span> px &gt;= frame_x_offset + 64:
+                <span class="keyword">continue</span>  <span class="comment"># prevent wrap into next frame</span>
+            <span class="keyword">if</span> dx*dx + dy*dy &lt;= BALL_R*BALL_R:
+                color = get_soccer_color(dx, dy, rotation)
+                draw.point((px, py), fill=color)</pre>
+  </div>
+</li>
+
+<li class="step">
+  <div class="step-title">Step 6 — Setup: settings.toml</div>
+  <div class="step-body">
+    <p>Each MatrixPortal S3 needs a <code>settings.toml</code> in its CIRCUITPY root. The only difference between the two boards is the <code>BOARD_ROLE</code> value.</p>
+    <pre class="code-block"><span class="comment"># settings.toml — LEFT board</span>
+CIRCUITPY_WIFI_SSID = <span class="string">"YourNetwork"</span>
+CIRCUITPY_WIFI_PASSWORD = <span class="string">"YourPassword"</span>
+ADAFRUIT_AIO_USERNAME = <span class="string">"your_username"</span>
+ADAFRUIT_AIO_KEY = <span class="string">"your_aio_key"</span>
+BOARD_ROLE = <span class="string">"left"</span>   <span class="comment"># change to "right" on the second board</span></pre>
+  </div>
+</li>
+
+<li class="step">
+  <div class="step-title">Step 7 — Field notes from BC Campus School</div>
+  <div class="step-body">
+    <p>The project was demoed at BC Campus School as an assistive-technology example showing that interactive games can be built around minimal, customizable input requirements. The 1-click / 2-click interaction maps naturally to standard AAC switch interfaces. Students with limited fine-motor control were able to pass the ball independently between screens. The indefinite corner-wait behavior — ball waits forever for the next kick — was specifically requested to remove time pressure for users who need longer response windows. Future iteration: add a per-student "catch window" length stored in <code>settings.toml</code> so the game scales to each player.</p>
+  </div>
+</li>
+
+</ol>
+
+</div>
+
+<footer>
+  Built by Art Lishchenko · adapted from Gallaugher's accessible-catch-with-hub75-displays · CircuitPython on MatrixPortal S3
+</footer>
+
+</body>
+</html>
